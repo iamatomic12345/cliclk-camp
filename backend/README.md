@@ -6,16 +6,18 @@
 
 ## เปิดใช้บน Windows
 
-ติดตั้ง Python 3.12 และรันในโฟลเดอร์โปรเจกต์
+ติดตั้ง Python 3.12 แล้วรันจากรากของ repository
 
 ```powershell
+cd backend
 py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
-กำหนด GEMINI_API_KEY และ GEMINI_MODEL ในไฟล์ .env ฝั่งเซิร์ฟเวอร์หรือ environment ของบริการ จากนั้นเปิด http://127.0.0.1:8000/ ตัวอย่างคำถาม “ในข้อมูลฉลากเบอร์ 5 ใช้ค่าไฟกี่บาทต่อหน่วย”
+กำหนด GEMINI_API_KEY และ GEMINI_MODEL ในไฟล์ backend/.envหรือ environment ของบริการ จากนั้นเปิด http://127.0.0.1:8000/ ตัวอย่างคำถาม “ในข้อมูลฉลากเบอร์ 5 ใช้ค่าไฟกี่บาทต่อหน่วย”
 
 ## Deploy
 
-นำโค้ด public/ และ ZIP ไปไว้บนโฮสต์ ASGI ติดตั้ง requirements.txt และกำหนดคีย์ผ่าน secret settings ของโฮสต์ ใช้ HTTPS ตั้ง COOKIE_SECURE=1 และรัน uvicorn main:app --host 0.0.0.0 --port 8000 --workers 1 เปิดพอร์ตตามที่โฮสต์กำหนด ฐานประวัติ runtime/egat-archive.sqlite3 ต้องอยู่บนพื้นที่ถาวรที่เขียนได้ ประวัติแยกตามคุกกี้เบราว์เซอร์ ปุ่มเริ่มแชทใหม่ล้างประวัติเซสชันปัจจุบัน เมื่อเปลี่ยน ZIP ให้รีสตาร์ตบริการเพื่อสร้างดัชนีใหม่
+ตั้ง working directory ของบริการ ASGI เป็น backend/ ติดตั้ง requirements.txt และกำหนดคีย์ผ่าน secret settings ของโฮสต์ ใช้ HTTPS ตั้ง COOKIE_SECURE=1 และรัน uvicorn main:app --host 0.0.0.0 --port 8000 --workers 1 เปิดพอร์ตตามที่โฮสต์กำหนด ฐานประวัติ runtime/egat-archive.sqlite3 ต้องอยู่บนพื้นที่ถาวรที่เขียนได้ ประวัติแยกตามคุกกี้เบราว์เซอร์ ปุ่มเริ่มแชทใหม่ล้างประวัติเซสชันปัจจุบัน เมื่อเปลี่ยน ZIP ให้รีสตาร์ตบริการเพื่อสร้างดัชนีใหม่
+
